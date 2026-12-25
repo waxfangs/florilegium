@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Florilegium</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#14130f">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;background:#14130f;color:#ece5d3;font:17px/1.5 system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:24px 16px 60px}
+h1,h2{font-family:Georgia,serif;font-weight:400;margin:0}h1{font-size:34px}
+p{margin:0 0 10px}.dim{opacity:.65}
+button{font:inherit;color:inherit;cursor:pointer}
+.b{min-height:46px;border:0;border-radius:23px;padding:8px 20px;background:#ece5d3;color:#14130f;font-weight:700}
+.o{background:none;color:#ece5d3;border:1px solid #ece5d355}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.r{background:#1f1d17;border:0;border-radius:16px;padding:16px 8px 14px;line-height:1.25}
+.r small{display:block;opacity:.55}
+svg{width:74px;height:74px;display:block;margin:0 auto 8px;fill:none;stroke:var(--c);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+details,.card{background:#1f1d17;border-radius:14px;margin:8px 0;border-left:4px solid var(--c)}
+summary{padding:13px 14px;min-height:50px;cursor:pointer;font-family:Georgia,serif;font-size:20px}
+summary span{display:block;font:15px/1.4 system-ui,sans-serif;opacity:.7}
+.in{padding:0 14px 14px}.card .in{padding-top:14px}
+.try{font-style:italic}
+a{display:inline-block;color:var(--c);font-weight:700;padding:8px 16px 8px 0}
+.k{background:none;border:0;padding:8px 0;min-height:44px;opacity:.8}
+.head{display:flex;gap:14px;align-items:center;margin:18px 0 12px}.head svg{margin:0;width:64px;height:64px;flex:none}
+</style></head><body><main id="m"></main>
+<div id="inst" hidden style="position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));text-align:center"><button class="b" style="background:#ffe08a;box-shadow:0 4px 20px #000a">Install Florilegium</button></div>
+<script>
+const R={
+ear:['Deep Listeners','#c9a45c','<path d="M36 76c10 8 22 2 22-10 0-10 14-14 14-30a22 22 0 0 0-44 0M40 38a11 11 0 0 1 21 3c0 8-10 9-10 17"/><path d="M16 30q-6 9 0 20M84 30q6 9 0 20"/>'],
+dice:['Chance & Accident','#c96f5a','<path d="M50 14 82 32v36L50 86 18 68V32zM18 32l32 18 32-18M50 50v36"/><circle cx="50" cy="31" r="3"/><circle cx="33" cy="58" r="3"/><circle cx="64" cy="65" r="3"/><circle cx="72" cy="51" r="3"/>'],
+mark:['Unreadable Writing','#8fb3a5','<path d="M16 28c8-12 10 10 18 0s6-8 12 2 14-10 16 0 14 4 22-4M16 52c4 8 10-14 16-2s14 2 16-6 8 16 18 4 10 2 18-2M16 76c10 0 8-14 16-8s2 14 14 6 20 4 24-6"/>'],
+shape:['Seeing Sound','#9a9ad0','<circle cx="50" cy="50" r="34"/><path d="M26 26c20 16 28 16 48 0M26 74c20-16 28-16 48 0M26 26c16 20 16 28 0 48M74 26c-16 20-16 28 0 48"/>'],
+old:['Very Old Sound','#b8905e','<path d="M20 70 72 18q10-2 10 10L30 80q-10 4-10-10z"/><circle cx="40" cy="60" r="3"/><circle cx="52" cy="48" r="3"/><circle cx="64" cy="36" r="3"/>'],
+tiny:['Worlds in Worlds','#c98fae','<circle cx="50" cy="50" r="36"/><circle cx="55" cy="54" r="22"/><circle cx="59" cy="58" r="11"/><circle cx="61" cy="60" r="3"/>']};
+// [room, name, what it is, why or more, try this, search words]
+const E=[
+['ear','John Cage','Let chance choose, and let the room be music.','His book Silence is made to be opened anywhere.','Sit for four minutes and count what you hear.','John Cage'],
+['ear','Pauline Oliveros','Deep Listening: attention as an instrument.','She recorded an album 14 feet underground, in a huge old cistern.','Sing one note into a jar, a stairwell, a bathtub.','Pauline Oliveros'],
+['ear','Maryanne Amacher','Music that makes your own ears play notes.','You already love her. Sound Characters is the way back in.','Two high drones close together. Listen for the third.','Maryanne Amacher'],
+['ear','Éliane Radigue','Drones that change so slowly you miss the moment.','Years with one ARP synthesizer and tape.','Change one knob a hair every five minutes.','Éliane Radigue'],
+['ear','David Tudor','Built his own circuits. Made objects sing.','In Rainforest, sculptures are the speakers. A cool guy.','Put a transducer on something odd.','David Tudor Rainforest'],
+['ear','Alvin Lucier','I Am Sitting in a Room: a voice slowly becomes the room.','Record, play back, record again, over and over.','Do it with your own voice and print every tenth pass.','I Am Sitting in a Room'],
+['ear','La Monte Young','Two notes, held a very long time.','One 1960 score is just a B, an F sharp and an instruction to hold.','Hold that fifth all evening.','La Monte Young'],
+['dice','Yasunao Tone','Taped-up CDs, so the player misread them.','The broken reading is the music.','Small flat tape on a burned disc of your own drones.','Yasunao Tone'],
+['dice','Daphne Oram','Drew shapes on film to make sound.','Her machine is Oramics. Her book is An Individual Note.','Draw a sound before you make it.','Daphne Oram'],
+['dice','Christian Marclay','Sold a record with no cover so it could get scratched.','Damage becomes part of each copy.','Booth idea: prints that are meant to wear.','Christian Marclay'],
+['dice','William Basinski','Old tape loops crumbling as they played.','The Disintegration Loops.','Loop one phrase until it gives out.','The Disintegration Loops'],
+['dice','Oblique Strategies','A deck of odd instructions for getting unstuck.','Made by Brian Eno and Peter Schmidt.','Print your own deck on the thermal printer.','Oblique Strategies'],
+['dice','Fluxus kits','Small boxes of art, cheap and playful.','George Maciunas gathered many artists into them.','A tiny box for your booth: one scroll, one card, one noise.','Fluxkit George Maciunas'],
+['dice','Cut-up','Slice the pages, rearrange, find a new sentence.','Brion Gysin and William Burroughs did it to text and tape.','Cut two loops and splice them wrong.','Cut-up technique'],
+['mark','Neumes','Early marks that showed a melody’s motion, not exact notes.','Your Press is named for them.','Draw a song as gestures only.','Neume'],
+['mark','Asemic writing','Writing that means nothing and still speaks.','Look at Mirtha Dermisache and Henri Michaux.','Write a letter in your own wave.','Asemic writing'],
+['mark','Lingua Ignota','Hildegard von Bingen’s invented words.','About a thousand of them, from the 1100s. Nobody is sure why.','Name your next five creatures in a new language.','Lingua Ignota'],
+['mark','Voynich manuscript','A whole illustrated book nobody can read.','Strange plants, star charts, six-century-old pages.','Make one page from an imaginary field guide.','Voynich manuscript'],
+['mark','Treatise','193 pages of shapes, to be played however you read them.','A graphic score by Cornelius Cardew.','Play one of your own prints as a score.','Treatise Cardew'],
+['mark','Codex Seraphinianus','An encyclopedia of a world that isn’t there.','Luigi Serafini drew it and wrote it in an invented script.','Give your electric bestiary its own pages.','Codex Seraphinianus'],
+['shape','Ernst Chladni','Sand on a bowed plate, drawing each note.','Already a tab in your Press.','Try flour or salt on a plate over a speaker, at low volume.','Ernst Chladni'],
+['shape','Margaret Watts-Hughes','Sang into a tube and her voice grew flowers and ferns.','Her “voice figures”, 1880s, made on a stretched membrane.','Stretch a balloon over a bowl, add fine powder, hum.','Margaret Watts Hughes eidophone'],
+['shape','Phonautograph','Voices drawn on sooty paper before anyone could play them.','One from 1860 was heard again in 2008.','A scroll of one voice, one line.','Phonautograph'],
+['shape','Oskar Fischinger','Painted ornaments that played as sound on film.','Pattern in, tone out.','Turn a print back into a wave.','Oskar Fischinger ornament sound'],
+['shape','Emaki','Japanese handscrolls, read a stretch at a time.','Time moves as your hands move.','Let your scroll have weather and seasons.','Emakimono'],
+['old','Seikilos epitaph','The oldest complete song we have, cut into a tombstone.','Ancient Greek, about two thousand years old.','Slow it to a drone.','Seikilos epitaph'],
+['old','Hurrian hymns','Songs on clay tablets, over 3,000 years old.','People still argue about how they sounded.','Guess your own version.','Hurrian songs'],
+['old','Jiahu flutes','Bone flutes from China, about 9,000 years old.','Some can still be played.','3D print a simple flute and find its odd scale.','Jiahu bone flutes'],
+['old','Ħal Saflieni','An underground temple in Malta that rings with low voices.','Carved out of rock thousands of years ago.','Add a long dark echo to a low hum.','Hal Saflieni Hypogeum'],
+['old','Ringing rocks','Stones that chime when struck.','Pennsylvania has whole fields of them.','Tap things on a walk and record the good ones.','Lithophone'],
+['tiny','Joseph Cornell','Whole universes inside small wooden boxes.','','One box, three found things, one sound.','Joseph Cornell boxes'],
+['tiny','Ernst Haeckel','Drawings of sea creatures too small to see.','The book is Art Forms in Nature.','Borrow one skeleton for a print or a speaker shell.','Kunstformen der Natur'],
+['tiny','Micrographia','Robert Hooke’s 1665 look through a microscope.','A flea the size of a page.','Record something very quiet, very close.','Micrographia'],
+['tiny','Powers of Ten','A film that falls from the galaxy into a hand.','By Charles and Ray Eames.','A scroll that zooms as it opens.','Powers of Ten film'],
+['tiny','Invisible Cities','Italo Calvino’s cities that could not exist.','Short chapters. Read one a night.','Make a sound for one city.','Invisible Cities'],
+['tiny','Microsound','Music built from grains shorter than a blink.','Curtis Roads wrote the book. Your Borderlands lives here.','Freeze one grain for a whole minute.','Microsound granular synthesis']];
+let kept=new Set();try{kept=new Set(JSON.parse(localStorage.flor||'[]'))}catch(e){}
+let last=-1;
+const sv=k=>`<svg viewBox="0 0 100 100" aria-hidden="true">${R[k][2]}</svg>`;
+const body=(e,i)=>`<p>${e[3]}</p><p class="try">Try: ${e[4]}</p><a href="https://en.wikipedia.org/wiki/Special:Search?go=Go&search=${encodeURIComponent(e[5])}" target="_blank" rel="noopener">Read</a><a href="https://www.youtube.com/results?search_query=${encodeURIComponent(e[5])}" target="_blank" rel="noopener">Watch or hear</a><br><button class="k" data-k="${i}" aria-pressed="${kept.has(e[1])}">${kept.has(e[1])?'★ Kept':'☆ Keep'}</button>`;
+const row=i=>{const e=E[i];return`<details style="--c:${R[e[0]][1]}"><summary>${e[1]}<span>${e[2]}</span></summary><div class="in">${body(e,i)}</div></details>`};
+function draw(){
+ const k=location.hash.slice(1),back='<button class="b o" data-go="">← Back</button>';
+ const all=E.map((_,i)=>i);
+ if(R[k]||k==='kept'){
+  const l=all.filter(i=>k==='kept'?kept.has(E[i][1]):E[i][0]===k);
+  m.innerHTML=back+(R[k]?`<div class="head" style="--c:${R[k][1]}">${sv(k)}<h2>${R[k][0]}</h2></div>`:'<div class="head"><h2>Kept</h2></div>')+(l.length?l.map(row).join(''):'<p>Nothing kept yet. Tap ☆ on anything you love.</p>');
+ }else{
+  m.innerHTML=`<h1>Florilegium</h1><p class="dim">An old word for a gathering of flowers. One is enough.</p><p style="margin:16px 0"><button class="b" data-one>Open a page</button> <button class="b o" data-go="kept">Kept (${kept.size})</button></p><div id="got"></div><div class="g">`+
+  Object.entries(R).map(([k,[n,c]])=>`<button class="r" data-go="${k}" style="--c:${c}">${sv(k)}${n}<small>${E.filter(e=>e[0]===k).length}</small></button>`).join('')+'</div>';
+ }
+ scrollTo(0,0);
+}
+m.addEventListener('click',ev=>{
+ const t=ev.target.closest('button');if(!t)return;
+ if('go' in t.dataset){history.replaceState(null,'','#'+t.dataset.go);draw()}
+ else if('one' in t.dataset){let i;do i=Math.random()*E.length|0;while(i===last);last=i;const e=E[i];
+  got.innerHTML=`<div class="card" style="--c:${R[e[0]][1]}"><div class="in"><h2>${e[1]}</h2><p>${e[2]}</p>${body(e,i)}</div></div>`}
+ else if('k' in t.dataset){const n=E[t.dataset.k][1];kept.has(n)?kept.delete(n):kept.add(n);
+  try{localStorage.flor=JSON.stringify([...kept])}catch(e){}
+  t.textContent=kept.has(n)?'★ Kept':'☆ Keep';t.setAttribute('aria-pressed',kept.has(n))}
+});
+addEventListener('hashchange',draw);draw();
+</script><script>if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
+<script>
+{let ask;const box=document.getElementById('inst');
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;box.hidden=false});
+box.onclick=async()=>{box.hidden=true;if(ask){ask.prompt();ask=null}};
+addEventListener('appinstalled',()=>box.hidden=true);}
+</script>
+</body></html>
