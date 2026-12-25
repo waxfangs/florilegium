@@ -26,6 +26,7 @@ a{display:inline-block;color:var(--c);font-weight:700;padding:8px 16px 8px 0}
 <div id="inst" hidden style="position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));text-align:center"><button class="b" style="background:#ffe08a;box-shadow:0 4px 20px #000a">Install Florilegium</button></div>
 <script>
 const R={
+new:['New Suggestions','#d9c36a','<path d="M50 14v20M50 66v20M14 50h20M66 50h20M27 27l12 12M61 61l12 12M73 27 61 39M39 61 27 73"/>'],
 ear:['Deep Listeners','#c9a45c','<path d="M36 76c10 8 22 2 22-10 0-10 14-14 14-30a22 22 0 0 0-44 0M40 38a11 11 0 0 1 21 3c0 8-10 9-10 17"/><path d="M16 30q-6 9 0 20M84 30q6 9 0 20"/>'],
 dice:['Chance & Accident','#c96f5a','<path d="M50 14 82 32v36L50 86 18 68V32zM18 32l32 18 32-18M50 50v36"/><circle cx="50" cy="31" r="3"/><circle cx="33" cy="58" r="3"/><circle cx="64" cy="65" r="3"/><circle cx="72" cy="51" r="3"/>'],
 mark:['Unreadable Writing','#8fb3a5','<path d="M16 28c8-12 10 10 18 0s6-8 12 2 14-10 16 0 14 4 22-4M16 52c4 8 10-14 16-2s14 2 16-6 8 16 18 4 10 2 18-2M16 76c10 0 8-14 16-8s2 14 14 6 20 4 24-6"/>'],
@@ -69,29 +70,71 @@ const E=[
 ['tiny','Micrographia','Robert Hooke’s 1665 look through a microscope.','A flea the size of a page.','Record something very quiet, very close.','Micrographia'],
 ['tiny','Powers of Ten','A film that falls from the galaxy into a hand.','By Charles and Ray Eames.','A scroll that zooms as it opens.','Powers of Ten film'],
 ['tiny','Invisible Cities','Italo Calvino’s cities that could not exist.','Short chapters. Read one a night.','Make a sound for one city.','Invisible Cities'],
-['tiny','Microsound','Music built from grains shorter than a blink.','Curtis Roads wrote the book. Your Borderlands lives here.','Freeze one grain for a whole minute.','Microsound granular synthesis']];
+['tiny','Microsound','Music built from grains shorter than a blink.','Curtis Roads wrote the book. Your Borderlands lives here.','Freeze one grain for a whole minute.','Microsound granular synthesis'],
+["new", "Ryoji Ikeda", "Data and pure tones made into huge rooms of light and sound.", "", "One click and one sine, very far apart.", "Ryoji Ikeda"],
+["new", "Ghost score", "An idea: print a score that fades as you play it.", "", "Thermal paper and a warm mug. Play what is left.", ""],
+["new", "Toshiya Tsunoda", "Field recordings of the tiny vibrations inside places and things.", "", "Put a contact mic on a fence or a pipe.", "Toshiya Tsunoda"],
+["new", "Weather organ", "An idea: let tomorrow’s forecast tune tonight’s drone.", "", "Temperature picks the note, wind picks the wobble.", ""],
+["new", "Alan Lamb", "Recorded long outback wires singing in the wind.", "", "Stretch fishing line to a tin can and listen.", "Alan Lamb composer wire music"],
+["new", "Cassette garden", "An idea: bury a tape loop for a month, then play what grew.", "", "Seal one copy indoors to compare.", ""],
+["new", "Annea Lockwood", "Recorded whole rivers, and planted pianos in gardens.", "", "Record the same water once a week.", "Annea Lockwood"],
+["new", "One-button oracle", "An idea: a booth box that prints one strange instruction per visitor.", "", "Start with twenty lines written by hand.", ""],
+["new", "Harry Partch", "Built his own instruments to play 43 notes in an octave.", "", "Tune bottles with water, by feel.", "Harry Partch"],
+["new", "Ice music", "Terje Isungset plays horns and drums carved from ice.", "", "Freeze an object in a bowl and record it melting.", "Terje Isungset"],
+["new", "Sound mailbox", "An idea: a tiny printed house that holds one recording for someone.", "", "Scan the door to hear it.", ""],
+["new", "Walter Smetak", "Made wild sculpture instruments in Brazil.", "", "Put one string on your next 3D print.", "Walter Smetak"],
+["new", "Baschet brothers", "Glass rods and metal cones that visitors could play.", "", "A bowed rod into a paper cone.", "Baschet Brothers sound sculpture"],
+["new", "Paper creatures choir", "An idea: each puppet on your booth wall hums its own note.", "", "Three puppets, one chord.", ""],
+["new", "Ursonate", "Kurt Schwitters wrote a long poem of pure sounds.", "", "Make four syllables and repeat them for a minute.", "Ursonate"],
+["new", "Nüshu", "A script used by women in one corner of China.", "", "Read how it travelled on fans and cloth.", "Nüshu"],
+["new", "Rongorongo", "Writing from Easter Island that no one has deciphered.", "", "Copy the rhythm of a line, not the shapes.", "Rongorongo"],
+["new", "Stone tape map", "An idea: a walking map where each stone you photograph gets a sound.", "", "Ten stones from one walk.", ""],
+["new", "Xu Bing", "Made a book of thousands of invented Chinese characters.", "", "Carve one fake letter into a stamp.", "Book from the Sky Xu Bing"],
+["new", "Sofia Gubaidulina", "Music with huge quiet, ritual and strange instruments.", "", "Let one bowed note breathe before the next.", "Sofia Gubaidulina"],
+["new", "Aeolian harp", "A harp that the wind plays by itself.", "", "Stretch a string across a cracked window.", "Aeolian harp"],
+["new", "Wave lantern", "An idea: wrap a printed wave around a small light so the room wears it.", "", "Use an LED, never a flame.", ""],
+["new", "Else Marie Pade", "An early Danish pioneer of electronic sound.", "", "Record one street and make it a fairy tale.", "Else Marie Pade"],
+["new", "Hugh Le Caine", "Built the Electronic Sackbut, one of the first voltage-controlled synths.", "", "Play one patch with pressure only.", "Electronic Sackbut"],
+["new", "Bioluminescence", "Living light in the dark sea.", "", "Make a sound that only glows when touched.", "Bioluminescence"],
+["new", "Tardigrades", "Tiny animals that can dry out and wait, then wake.", "", "A drone that sleeps until you tap it.", "Tardigrade"],
+["new", "Dream jar", "An idea: record one hum each morning into one long print.", "", "Seven days makes a week you can unroll.", ""],
+["new", "Gordon Mumma", "Built electronics that played along with the performer.", "", "Let feedback answer you.", "Gordon Mumma"],
+["new", "Organ²/ASLSP", "A John Cage piece in Germany planned to last 639 years.", "", "Make something meant to outlast the afternoon.", "As Slow as Possible Halberstadt"],
+["new", "Singing sand", "Some dunes boom or hum as sand slides.", "", "Pour rice slowly past a mic.", "Singing sand"],
+["new", "Whistled languages", "Whole conversations whistled across valleys.", "", "Whistle a greeting and print it.", "Whistled language"],
+["new", "Cyanotype waves", "An idea: print your waves in blue with sunlight.", "", "Cut a stencil on the Cricut, or print a clear negative.", "Cyanotype"]];
 let kept=new Set();try{kept=new Set(JSON.parse(localStorage.flor||'[]'))}catch(e){}
 let last=-1;
 const sv=k=>`<svg viewBox="0 0 100 100" aria-hidden="true">${R[k][2]}</svg>`;
-const body=(e,i)=>`<p>${e[3]}</p><p class="try">Try: ${e[4]}</p><a href="https://en.wikipedia.org/wiki/Special:Search?go=Go&search=${encodeURIComponent(e[5])}" target="_blank" rel="noopener">Read</a><a href="https://www.youtube.com/results?search_query=${encodeURIComponent(e[5])}" target="_blank" rel="noopener">Watch or hear</a><br><button class="k" data-k="${i}" aria-pressed="${kept.has(e[1])}">${kept.has(e[1])?'★ Kept':'☆ Keep'}</button>`;
+const body=(e,i)=>`${e[3]?`<p>${e[3]}</p>`:''}<p class="try">Try: ${e[4]}</p>${e[5]?`<a href="https://en.wikipedia.org/wiki/Special:Search?go=Go&search=${encodeURIComponent(e[5])}" target="_blank" rel="noopener">Read</a><a href="https://www.youtube.com/results?search_query=${encodeURIComponent(e[5])}" target="_blank" rel="noopener">Watch or hear</a><br>`:''}<button class="k" data-k="${i}" aria-pressed="${kept.has(e[1])}">${kept.has(e[1])?'★ Kept':'☆ Keep'}</button>`;
 const row=i=>{const e=E[i];return`<details style="--c:${R[e[0]][1]}"><summary>${e[1]}<span>${e[2]}</span></summary><div class="in">${body(e,i)}</div></details>`};
+let seen=[],hand=[];try{[seen,hand]=JSON.parse(localStorage.flornew||'[[],[]]')}catch(e){}
+const fresh=()=>E.map((_,i)=>i).filter(i=>E[i][0]==='new'&&!seen.includes(E[i][1]));
+function deal(){let p=fresh(),again=false;if(!p.length){seen=[];p=fresh();again=true}
+ hand=p.sort(()=>Math.random()-.5).slice(0,4).map(i=>E[i][1]);seen.push(...hand);
+ try{localStorage.flornew=JSON.stringify([seen,hand])}catch(e){}return again}
+function newRoom(back,again){const l=hand.map(n=>E.findIndex(e=>e[1]===n)).filter(i=>i>=0),left=fresh().length;
+ m.innerHTML=back+`<div class="head" style="--c:${R.new[1]}">${sv('new')}<h2>New Suggestions</h2></div>`+(again?'<p>You have seen them all, so they are shuffled again. Ask Claude for a restock.</p>':'')+l.map(row).join('')+
+ `<p style="margin-top:16px"><button class="b" data-deal>Deal me new ones</button></p><p class="dim">${left} not seen yet</p>`;scrollTo(0,0)}
 function draw(){
  const k=location.hash.slice(1),back='<button class="b o" data-go="">← Back</button>';
  const all=E.map((_,i)=>i);
+ if(k==='new'){const again=!hand.length&&deal();return newRoom(back,again)}
  if(R[k]||k==='kept'){
   const l=all.filter(i=>k==='kept'?kept.has(E[i][1]):E[i][0]===k);
   m.innerHTML=back+(R[k]?`<div class="head" style="--c:${R[k][1]}">${sv(k)}<h2>${R[k][0]}</h2></div>`:'<div class="head"><h2>Kept</h2></div>')+(l.length?l.map(row).join(''):'<p>Nothing kept yet. Tap ☆ on anything you love.</p>');
  }else{
-  m.innerHTML=`<h1>Florilegium</h1><p class="dim">An old word for a gathering of flowers. One is enough.</p><p style="margin:16px 0"><button class="b" data-one>Open a page</button> <button class="b o" data-go="kept">Kept (${kept.size})</button></p><div id="got"></div><div class="g">`+
-  Object.entries(R).map(([k,[n,c]])=>`<button class="r" data-go="${k}" style="--c:${c}">${sv(k)}${n}<small>${E.filter(e=>e[0]===k).length}</small></button>`).join('')+'</div>';
+  m.innerHTML=`<h1>Florilegium</h1><p class="dim">An old word for a gathering of flowers. One is enough.</p><p style="margin:16px 0"><button class="b" data-one>Open a page</button> <button class="b o" data-go="kept">Kept (${kept.size})</button></p><button class="b" data-go="new" style="background:#d9c36a;width:100%">✦ New Suggestions</button><div id="got"></div><div class="g">`+
+  Object.entries(R).filter(([k])=>k!=='new').map(([k,[n,c]])=>`<button class="r" data-go="${k}" style="--c:${c}">${sv(k)}${n}<small>${E.filter(e=>e[0]===k).length}</small></button>`).join('')+'</div>';
  }
  scrollTo(0,0);
 }
 m.addEventListener('click',ev=>{
  const t=ev.target.closest('button');if(!t)return;
  if('go' in t.dataset){history.replaceState(null,'','#'+t.dataset.go);draw()}
- else if('one' in t.dataset){let i;do i=Math.random()*E.length|0;while(i===last);last=i;const e=E[i];
+ else if('one' in t.dataset){let i;do i=Math.random()*E.length|0;while(i===last||E[i][0]==='new');last=i;const e=E[i];
   got.innerHTML=`<div class="card" style="--c:${R[e[0]][1]}"><div class="in"><h2>${e[1]}</h2><p>${e[2]}</p>${body(e,i)}</div></div>`}
+ else if('deal' in t.dataset){const again=deal();newRoom('<button class="b o" data-go="">← Back</button>',again)}
  else if('k' in t.dataset){const n=E[t.dataset.k][1];kept.has(n)?kept.delete(n):kept.add(n);
   try{localStorage.flor=JSON.stringify([...kept])}catch(e){}
   t.textContent=kept.has(n)?'★ Kept':'☆ Keep';t.setAttribute('aria-pressed',kept.has(n))}
